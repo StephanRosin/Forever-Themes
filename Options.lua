@@ -65,8 +65,8 @@ function ns.ChooseColor(value)
 end
 
 local function themePage(spec)
-    spec[#spec + 1] = { type = "tab", label = "TAB_THEME" }
-    spec[#spec + 1] = { type = "header", label = "HEADER_THEME" }
+    spec[#spec + 1] = { type = "tab", label = "TAB_THEME", icon = "IconTheme" }
+    spec[#spec + 1] = { type = "header", label = "HEADER_THEME", icon = "IconTheme" }
     spec[#spec + 1] = { type = "select", label = "OPT_THEME", hint = "HINT_THEME", choices = themeChoices,
         get = ns.ThemeChoice, set = ns.ChooseTheme }
     spec[#spec + 1] = { type = "select", label = "OPT_COLOR", choices = ns.ColorChoices,
@@ -89,15 +89,15 @@ local function addonRow(addon)
 end
 
 local function addonsPage(spec)
-    spec[#spec + 1] = { type = "tab", label = "TAB_ADDONS" }
+    spec[#spec + 1] = { type = "tab", label = "TAB_ADDONS", icon = "IconGeneral" }
     local addons = Hub.Addons()
-    spec[#spec + 1] = { type = "header", label = #addons > 0 and "HEADER_ADDONS" or "ADDONS_NONE" }
+    spec[#spec + 1] = { type = "header", label = #addons > 0 and "HEADER_ADDONS" or "ADDONS_NONE", icon = "IconGeneral" }
     for _, addon in ipairs(addons) do spec[#spec + 1] = addonRow(addon) end
 end
 
 local function windowsPage(spec)
-    spec[#spec + 1] = { type = "tab", label = "TAB_WINDOWS" }
-    spec[#spec + 1] = { type = "header", label = "HEADER_WINDOWS" }
+    spec[#spec + 1] = { type = "tab", label = "TAB_WINDOWS", icon = "IconWindows" }
+    spec[#spec + 1] = { type = "header", label = "HEADER_WINDOWS", icon = "IconWindows" }
     for _, name in ipairs(SKINS) do
         local skin = ns[name]
         spec[#spec + 1] = { type = "check", label = SKIN_LABELS[name], tooltip = "TIP_WINDOWS",
@@ -106,8 +106,8 @@ local function windowsPage(spec)
 end
 
 local function textsPage(spec)
-    spec[#spec + 1] = { type = "tab", label = "TAB_TEXTS" }
-    spec[#spec + 1] = { type = "header", label = "HEADER_TEXTS" }
+    spec[#spec + 1] = { type = "tab", label = "TAB_TEXTS", icon = "IconText" }
+    spec[#spec + 1] = { type = "header", label = "HEADER_TEXTS", icon = "IconText" }
     spec[#spec + 1] = { type = "check", label = "OPT_BLIZZARD_TEXTS", hint = "HINT_BLIZZARD_TEXTS",
         tooltip = "TIP_BLIZZARD_TEXTS", get = ns.BlizzardFonts.Enabled, set = ns.BlizzardFonts.SetEnabled }
     spec[#spec + 1] = { type = "check", label = "OPT_PLATYNATOR", hint = "HINT_PLATYNATOR",

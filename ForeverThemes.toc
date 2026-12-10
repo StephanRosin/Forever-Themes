@@ -36,6 +36,7 @@ Skins\Communities.lua
 Skins\Collections.lua
 BlizzardFonts.lua
 PlatynatorFonts.lua
+Options\GoldArt.lua
 Options\Style.lua
 Options\Widgets.lua
 OptionsPanel.lua
