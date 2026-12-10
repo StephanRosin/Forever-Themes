@@ -103,8 +103,13 @@ Themes.SPECS = Lib.Specs({
     CLASSIC2 = {
         look = { borderStyle = "FLAT", borderSize = 1, borderColor = T.CLASSIC2.rim, cornerRadius = 0,
             headerColor = { 1, 0.82, 0 }, valueColor = { 0.96, 0.93, 0.86 } },
-        -- No line under the title: the banner has its own gold edge (as the pilot).
-        art = { ornamentSize = 15, ornamentInset = 0, shine = { 1, 0.82, 0 }, line = { 0, 0, 0, 0 }, band = {} },
+        -- Every skinned window is big: the window frame's own corners (Lib ornamentLarge),
+        -- arms as wide as the 6 px frame band (6 / ornamentLargeArm = 22). No filigree
+        -- (Blizzard's windows have no sure empty space), no band ornament (the close cross).
+        -- The line colour for dividers, rims and heading borders; none under the title:
+        -- the banner has its own gold edge (as the pilot).
+        art = { ornament = T.CLASSIC2.ornamentLarge, ornamentSize = 22, ornamentInset = 0, shine = { 1, 0.82, 0 },
+            line = { 0.55, 0.4, 0.16, 0.8 }, titleLine = false, band = {} },
     },
 }, true)
 -- Classic draws nothing; its look only keeps the skins' lookups safe.

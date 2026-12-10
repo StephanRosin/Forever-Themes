@@ -195,20 +195,23 @@ check("classic 2.0: gold frame", art.strips[1]:IsShown() and file(art.strips[1])
 topLeft = M.anchorXY[art.strips[1]].TOPLEFT
 check("classic 2.0: frame outside the window, 6 wide", topLeft[1] == -topLeft[2] and topLeft[2], 6)
 check("classic 2.0: ring shown (flat 1 px in the spec)", ns.Border.Pieces(art.over)[1]:IsShown(), true)
-check("classic 2.0: no line doubling the banner's edge", art.line._colorTexture[4], 0)
+check("classic 2.0: no line doubling the banner's edge", art.line:IsShown(), false)
+check("classic 2.0: the pane divider in the gold line", line:IsShown() and line._colorTexture[4], 0.8)
 check("classic 2.0: banner stretched over the full title height", file(art.band) .. " "
     .. tostring(art.band:GetHorizTile()) .. " " .. tostring(art.band:GetHeight() > 5), "Classic2Banner false true")
 check("classic 2.0: no banner ends", art.ends[1]:IsShown(), false)
 local corners = 0
 for _, o in ipairs(art.ornaments) do
-    if o:IsShown() and file(o) == "Classic2Corner.tga" and o:GetWidth() == 15 then corners = corners + 1 end
+    if o:IsShown() and file(o) == "Classic2CornerLarge.tga" and o:GetWidth() == 22 then corners = corners + 1 end
 end
-check("classic 2.0: four gold corners, 15 px", corners, 4)
+check("classic 2.0: four large corners, arms as wide as the frame (22 px)", corners, 4)
 -- Gold through the library's accent of GOLD, as in the pilot (Quest Log).
-check("classic 2.0: title in the gold accent", list(title._textColor), "1,0.82,0.4,1")
+check("classic 2.0: title in the gold accent", list(title._textColor), "1,0.82,0,1")
 check("classic 2.0: title Friz at Blizzard's size", table.concat({ title:GetFont() }, " ", 1, 2),
     Media.FontPath("Friz Quadrata") .. " 10")
 Themes.Switch("PITWALL")
+check("pitwall after them: no large corners", art.ornaments[1]:IsShown(), false)
+check("pitwall after them: the title line again", art.line:IsShown(), true)
 check("pitwall after them: no frame, no ends", art.strips[1]:IsShown() or art.ends[1]:IsShown(), false)
 check("pitwall after them: the band a colour again", art.band:GetHorizTile() == false and art.band._texture == nil, true)
 Themes.Switch("FROST")

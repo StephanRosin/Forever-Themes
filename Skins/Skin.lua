@@ -292,7 +292,7 @@ local function placeStrip(art, a, extent)
     art.line:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -extent, -h)
     art.line:SetHeight(1)
     art.line:SetColorTexture(l[1], l[2], l[3], l[4])
-    art.line:Show()
+    art.line:SetShown(a.titleLine ~= false)
     local band = a.band
     art.band:SetShown(band ~= nil)
     local inset = placeEnds(art, a, h - extent)
