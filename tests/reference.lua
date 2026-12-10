@@ -5,7 +5,8 @@
 local THEME_BACKS = { WOOD = { "Wood", 0.5 }, TECH = { "Tech", 1 }, PARCHMENT = { "Parchment", 0.45 },
     RUNESTONE = { "Stone", 0.55 }, GLASS = { "Glass", 1 }, COMIC = { "Comic", 0.7 }, FROST = { "Frost", 0.55 },
     PIXEL = { "Pixel", 1 }, SWISS = { "Swiss", 1 }, CONSOLE = { "Console", 1 }, PITWALL = { "Swiss", 1 },
-    GOBLIN = { "GoblinSoot", 1 } }
+    GOBLIN = { "GoblinSoot", 1 },
+    CLASSIC2 = { "Classic2Back", 1 } }
 local BG_ALPHA = { FROST = 0.85 }
 return function(ns)
     local Lib, Themes = LibForeverThemes, ns.Themes

@@ -98,6 +98,14 @@ Themes.SPECS = Lib.Specs({
         art = { ornamentSize = 11, ornamentInset = 0, shine = { 0.95, 0.76, 0.19 }, line = { 0.55, 0.33, 0.16, 0.8 },
             band = { height = 5 } },
     },
+    -- Classic 2.0: the gold options windows' look; slate in a band of hammered
+    -- gold with gold corners, the title in gold on the stretched slate banner.
+    CLASSIC2 = {
+        look = { borderStyle = "FLAT", borderSize = 1, borderColor = T.CLASSIC2.rim, cornerRadius = 0,
+            headerColor = { 1, 0.82, 0 }, valueColor = { 0.96, 0.93, 0.86 } },
+        art = { ornamentSize = 15, ornamentInset = 0, shine = { 1, 0.82, 0 }, line = { 0.55, 0.4, 0.16, 0.8 },
+            band = {} },
+    },
 }, true)
 -- Classic draws nothing; its look only keeps the skins' lookups safe.
 Themes.SPECS.CLASSIC.look = {}

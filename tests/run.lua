@@ -768,6 +768,12 @@ for _, id in ipairs(Lib.SpecIds(Themes.SPECS)) do
     end
 end
 check("every theme and colour named", table.concat(unnamed, ","), "")
+local classic2 = {}
+for _, code in ipairs({ "enUS", "deDE", "esES", "frFR" }) do
+    classic2[#classic2 + 1] = ns.Locales[code].THEME_CLASSIC2 .. "/" .. ns.Locales[code].THEME_COLOR_CLASSIC2_GOLD
+end
+check("Classic 2.0 named in every language", table.concat(classic2, ", "),
+    "Classic 2.0/Gold, Klassisch 2.0/Gold, Clásico 2.0/Oro, Classique 2.0/Or")
 check("the HD themes offered", Themes.SPECS.FROST_HD ~= nil and Themes.SPECS.COMIC_HD ~= nil, true)
 local damage = 0
 for _, code in ipairs({ "enUS", "deDE", "esES", "frFR" }) do
