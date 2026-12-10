@@ -194,7 +194,8 @@ Themes.Switch("CLASSIC2")
 check("classic 2.0: gold frame", art.strips[1]:IsShown() and file(art.strips[1]), "Classic2Frame")
 topLeft = M.anchorXY[art.strips[1]].TOPLEFT
 check("classic 2.0: frame outside the window, 6 wide", topLeft[1] == -topLeft[2] and topLeft[2], 6)
-check("classic 2.0: ring flat, 1 px, in the rim colour", ns.Border.Pieces(art.over)[1]:IsShown(), true)
+check("classic 2.0: ring shown (flat 1 px in the spec)", ns.Border.Pieces(art.over)[1]:IsShown(), true)
+check("classic 2.0: no line doubling the banner's edge", art.line._colorTexture[4], 0)
 check("classic 2.0: banner stretched over the full title height", file(art.band) .. " "
     .. tostring(art.band:GetHorizTile()) .. " " .. tostring(art.band:GetHeight() > 5), "Classic2Banner false true")
 check("classic 2.0: no banner ends", art.ends[1]:IsShown(), false)

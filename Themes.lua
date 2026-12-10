@@ -103,8 +103,8 @@ Themes.SPECS = Lib.Specs({
     CLASSIC2 = {
         look = { borderStyle = "FLAT", borderSize = 1, borderColor = T.CLASSIC2.rim, cornerRadius = 0,
             headerColor = { 1, 0.82, 0 }, valueColor = { 0.96, 0.93, 0.86 } },
-        art = { ornamentSize = 15, ornamentInset = 0, shine = { 1, 0.82, 0 }, line = { 0.55, 0.4, 0.16, 0.8 },
-            band = {} },
+        -- No line under the title: the banner has its own gold edge (as the pilot).
+        art = { ornamentSize = 15, ornamentInset = 0, shine = { 1, 0.82, 0 }, line = { 0, 0, 0, 0 }, band = {} },
     },
 }, true)
 -- Classic draws nothing; its look only keeps the skins' lookups safe.
