@@ -545,6 +545,23 @@ local refused = false
 for i = chatBefore + 1, #M.chat do if M.chat[i]:find("?", 1, true) then refused = true end end
 check("no \"?\" in the chat", refused, false)
 
+section("A default nobody chose does not outvote the others")
+do
+    local bars = addon("ForeverActionBars", "FROST")
+    bars.entry.Fresh = function() return true end
+    login({ ForeverActionBars = bars, ForeverQuestLog = addon("ForeverQuestLog", "CLASSIC") })
+    runTimers()
+    check("beside Classic: Classic", ForeverThemesDB.theme .. " " .. bars.theme, "CLASSIC CLASSIC")
+    check("everyone follows", next(ForeverThemesDB.follow or {}), nil)
+    bars = addon("ForeverActionBars", "FROST")
+    bars.entry.Fresh = function() return true end
+    login({ ForeverActionBars = bars })
+    check("alone: its look stays", ForeverThemesDB.theme, "FROST")
+    bars.entry.Fresh = function() return false end
+    login({ ForeverActionBars = bars, ForeverQuestLog = addon("ForeverQuestLog", "CLASSIC") })
+    check("with a layout it counts", ForeverThemesDB.theme, "FROST")
+end
+
 section("A refusal for good does not hold the seed")
 local noDesigns = addon("Platynator", "WOOD", nil, { noColors = true })
 noDesigns.entry.Switch = function() return nil, "NO_DESIGNS" end

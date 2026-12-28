@@ -173,7 +173,9 @@ function Hub.Seed()
             local theme, color = Hub.Current(addon)
             current[addon.folder] = { theme = theme, color = color }
             store.known[addon.folder] = true
-            if theme and theme ~= Themes.CLASSIC then themes[theme] = (themes[theme] or 0) + 1 end
+            -- A default nobody chose or sees yet must not outvote the others.
+            local fresh = #addons > 1 and type(addon.entry.Fresh) == "function" and call(addon, addon.entry.Fresh)
+            if theme and theme ~= Themes.CLASSIC and not fresh then themes[theme] = (themes[theme] or 0) + 1 end
         end
     end
     local preferred = current[TIE_BREAKER] or {}
