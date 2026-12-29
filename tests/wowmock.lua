@@ -312,6 +312,11 @@ function SetOverrideBindingClick() end
 C_EventUtils = { IsEventValid = function() return true end }
 BOOKTYPE_SPELL = "spell"
 function wipe(t) for k in pairs(t) do t[k] = nil end return t end
+function CopyTable(t)
+    local c = {}
+    for k, v in pairs(t) do c[k] = type(v) == "table" and CopyTable(v) or v end
+    return c
+end
 
 -- Game state for the InfoPanel
 M.state = M.state or {}

@@ -545,6 +545,70 @@ local refused = false
 for i = chatBefore + 1, #M.chat do if M.chat[i]:find("?", 1, true) then refused = true end end
 check("no \"?\" in the chat", refused, false)
 
+section("Held by the suite until it has saved the settings")
+do
+    local hub = Lib.Hub()
+    hub.Release()
+    runTimers()
+    local fake = addon("ForeverHeld", Themes.Current(), nil, { noColors = true })
+    _G.ForeverThemes = { ForeverHeld = fake.entry }
+    ForeverThemesDB.known.ForeverHeld = true
+    local was = Themes.Current()
+    local other = was == "WOOD" and "PITWALL" or "WOOD"
+    hub.Hold()
+    Themes.Switch(other)
+    hub.Sync()
+    Hub.SetFollows("ForeverHeld", true)
+    fire("PLAYER_REGEN_ENABLED")
+    runTimers()
+    check("held: the choice is stored", ForeverThemesDB.theme, other)
+    check("held: no addon switched, whoever asks", fake.theme, was)
+    local copy = hub.ExportSettings()
+    copy.account.colors = "changed"
+    check("export: a copy", ForeverThemesDB.colors ~= "changed" and copy.account.theme == other, true)
+    local order = {}
+    hub.AfterHold(function() order[#order + 1] = fake.theme end)
+    local released = 0
+    hub.AfterHold(function() released = released + 1 end, "ForeverHeld")
+    check("an addon's own start waits", #order, 0)
+    hub.Release({ ForeverHeld = true })
+    runTimers()
+    check("its own start: before the Sync", order[1], was)
+    check("released without the addon: left alone", fake.theme, was)
+    hub.AfterHold(function() released = released + 1 end, "ForeverHeld")
+    check("excluded at release and afterwards", released, 0)
+    hub.Release()
+    runTimers()
+    check("released: the addon follows", fake.theme, other)
+    check("included later: both starts run once", released, 2)
+    hub.AfterHold(function() order[#order + 1] = "now" end)
+    check("nothing held: at once", order[2], "now")
+
+    local saved = hub.ExportSettings()
+    Themes.Switch(was)
+    Hub.SetFollows("ForeverHeld", false)
+    M.combat = true
+    check("put back in combat: refused", select(2, hub.ApplySettings(saved)), "COMBAT")
+    M.combat = false
+    check("another format: refused", select(2, hub.ApplySettings({ format = 2 })), "FORMAT")
+    check("refused: nothing changed", ForeverThemesDB.theme, was)
+    ForeverThemesDB.follow.Later = false
+    check("put back", hub.ApplySettings(saved), true)
+    runTimers()
+    check("put back: theme and who follows", ForeverThemesDB.theme .. " " .. tostring(Hub.Follows("ForeverHeld")), other .. " true")
+    check("put back: an addon met since keeps its choice", ForeverThemesDB.follow.Later, false)
+    ForeverThemesDB.follow.Later = nil
+    local theme = ForeverThemesDB.theme
+    ForeverThemesDB.theme = nil
+    hub.Hold()
+    hub.Sync()
+    runTimers()
+    check("held: nothing seeded", ForeverThemesDB.theme, nil)
+    ForeverThemesDB.theme = theme
+    hub.Release()
+    runTimers()
+end
+
 section("A default nobody chose does not outvote the others")
 do
     local bars = addon("ForeverActionBars", "FROST")
